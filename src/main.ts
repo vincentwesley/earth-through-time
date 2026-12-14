@@ -204,8 +204,11 @@ function setPlaying(on: boolean): void {
     requestAnimationFrame(step);
   }
 }
-function step(now: number): void {
+function step(): void {
   if (!playing) return;
+  // Clock from performance.now(), not the rAF timestamp: in headless and software-rendered browsers the
+  // rAF timestamp can advance far slower than real time, which made play crawl.
+  const now = performance.now();
   const next = playStep(globe?.time ?? Number(slider.value), now - last, speed);
   last = now;
   show(next);
