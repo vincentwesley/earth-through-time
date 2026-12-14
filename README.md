@@ -16,12 +16,13 @@ The motion is a **real plate-tectonic reconstruction**, not an artist's animatio
 
 ## Using it
 - **Drag** to turn the globe, **scroll or pinch** to zoom.
-- Move the **time slider** (left is 750 Ma, right is today), press **Play**, or jump with the chips (Rodinia, Gondwana, Pangaea, today).
+- Move the **time slider** (left is 750 Ma, right is today; the coloured strip under it is the geologic timescale), step **10 Myr** either way, press **Play** (slow, normal or fast), or jump with the chips (Rodinia, Gondwana, Pangaea, today). The readout names the period, its span and the era.
 - **Pick a place** (about 25 cities) or **tap the globe at Today** to drop your own pin anywhere. The model's static polygons say which plate that spot rides on.
-- **Find pin** turns the globe to the pin. The panel shows its palaeo-position, latitude band and distance from where it is today. The dashed line is its whole 750 Myr track.
+- **Show on globe** turns the globe to the pin. The panel shows its palaeo-position, latitude band and distance from where it is today, plus a chart of its latitude over 750 Myr (drag across the chart to scrub time). The dashed line on the globe is its whole 750 Myr track.
+- **Keyboard:** Space plays or pauses, ← → step 10 Myr (Shift: 50), [ ] jump between the chips, B toggles boundaries, F finds the pin. Tab to the globe to turn it with the arrow keys, zoom with + and −, and press Enter at Today to drop a pin at the centre.
 - **Plate boundaries** shows the model's subduction zones, mid-ocean ridges, transforms and other boundaries, resolved every 5 Myr (the lines snap to the nearest step).
 - Share a moment: the address updates to `?ma=250` (plus `&b=1` for boundaries, `&place=tokyo` or `&pin=lat,lon` for the pin) and opens there.
-- Dark theme by default; light theme from the button. Respects *reduce motion*.
+- Dark theme by default; light theme from the button. Respects *reduce motion*. The theme and play speed are kept in this browser's local storage (keys `theme` and `ett.speed`, plus `ett.hint` once you've turned the globe); nothing is sent anywhere.
 
 **What you see:** darker green is continental crust; lighter green is today's land shapes carried back in time; lavender lines are the equator, tropics and polar circles. The model uses a palaeomagnetic reference frame, so ancient latitudes are better constrained than longitudes, and everything before about 400 Ma carries more uncertainty.
 

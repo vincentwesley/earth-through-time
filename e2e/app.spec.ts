@@ -109,3 +109,55 @@ test("?pin= restores a dropped pin in the light theme, axe clean", async ({ page
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations).toEqual([]);
 });
+
+test("keyboard steps time and jump points show which one is active", async ({ page }) => {
+  await page.goto("/?ma=250");
+  await expect(page.locator("body")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "250 Ma · Pangaea" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#moment-note")).toContainText("one supercontinent");
+  await page.locator("#h-time").focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator("#ma")).toHaveText("260 Ma");
+  await expect(page.locator("#moment-note")).toBeHidden();
+  await page.keyboard.press("]");
+  await expect(page.locator("#ma")).toHaveText("250 Ma");
+  await page.keyboard.press("]");
+  await expect(page.locator("#ma")).toHaveText("180 Ma");
+  await expect(page.getByRole("button", { name: "180 Ma · Pangaea splits" })).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Shift+ArrowRight");
+  await expect(page.locator("#ma")).toHaveText("130 Ma");
+  await page.getByRole("button", { name: "10 million years earlier" }).click();
+  await expect(page.locator("#ma")).toHaveText("140 Ma");
+  expect(page.url()).toContain("ma=140");
+});
+
+test("latitude chart follows the pin and scrubs time", async ({ page }) => {
+  await page.goto("/?ma=0");
+  await expect(page.locator("body")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
+  await expect(page.locator("#lat-desc")).toContainText("Singapore's latitude over the last 750 million years");
+  await expect(page.locator("#lat-line")).toHaveAttribute("d", /^M/);
+  await page.locator("#lat-chart").scrollIntoViewIfNeeded();
+  const box = (await page.locator("#lat-chart").boundingBox())!;
+  await page.mouse.click(box.x + 2, box.y + box.height / 2);
+  await expect.poll(async () => Number(await page.locator("#time").inputValue())).toBeGreaterThan(700);
+});
+
+test("speed and theme are remembered; the first-run hint goes after a drag", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("body")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
+  await expect(page.locator("#hint")).toBeVisible();
+  const box = (await page.locator("#globe").boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await expect(page.locator("#hint")).toBeHidden();
+  await page.getByLabel("Speed").selectOption("fast");
+  await page.getByRole("button", { name: "Light theme" }).click();
+  await page.reload();
+  await expect(page.locator("body")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
+  await expect(page.getByLabel("Speed")).toHaveValue("fast");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("#hint")).toBeHidden();
+  expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("light");
+});

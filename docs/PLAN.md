@@ -18,6 +18,6 @@ A globe you can scrub from 750 Ma to today with reconstructed continents and a S
 ## Next milestones
 2. **Plate boundaries: done (2026-11-22).** Topologies resolved every 5 Myr in the pipeline; toggleable layer with legend and `?b=1`.
 3. **More pins: done (2026-11-22).** Place picker with 25 cities, tap at Today to drop a pin, 0.25° plate lookup from the static polygons, `?place=` / `?pin=`.
-4. **Palaeolatitude chart** for the pin (sparkline of latitude vs time under the slider).
+4. **Palaeolatitude chart: built (2026-12-14, UX draft PR).** Latitude vs time in the pin card, drag to scrub, with a text summary for screen readers.
 5. **Model comparison:** add Cao et al. 2024 as a second dataset if its licence is confirmed.
 6. **Milestone QA:** `visual-check` (Lighthouse, axe, screenshots) and `ship-batch`.

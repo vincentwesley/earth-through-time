@@ -4,10 +4,10 @@
 
 ## Status
 - Status: In review
-- Updated: 2026-12-13
-- This session: quality review (keep). typecheck, lint, 23 unit tests and build pass on main; e2e not run (no browser in the cloud). Docs brought up to date.
-- Next step: Vin connects Cloudflare Pages, then a session records the demo GIF from the live site.
-- Waiting on Vin: Cloudflare Pages (HANDOVER.md step 1); merge or close Dependabot PR #10 (checks pass locally); decide whether `dependabot.yml` stays (CLAUDE.md says no Dependabot).
+- Updated: 2026-12-14
+- This session: UX and design pass (Vin asked to go past Done when), draft PR on branch `claude/project-thread-clp19n` (stacked on the docs PR #11): loading progress + retry, geologic timeline strip, era and period span, 10 Myr steps, speed, active jump point with a note, latitude chart (PLAN #4), first-run hint, keyboard shortcuts and a keyboard-usable globe, screen-reader announcements. typecheck, lint, 39 unit tests, build pass; e2e (3 new tests) and screenshots not run: no browser in the cloud.
+- Next step: run the e2e suite and look at the page in a browser (dark, light, 375px) before merging the UX PR.
+- Waiting on Vin: look over and merge the UX draft PR (it includes #11); Cloudflare Pages (HANDOVER.md step 1); merge or close Dependabot PR #10; decide whether `dependabot.yml` stays (CLAUDE.md says no Dependabot).
 
 ## Before anything
 1. Read this file, `docs/HANDOVER.md` (owner steps, Actions status) and `docs/PLAN.md`.
@@ -24,6 +24,7 @@
 - Milestone 3 (pins anywhere: place picker, tap-to-drop at Today, `lookup.bin`) merged to `main` (#7).
 
 - Vin's Atelier logo + studio credits are on `main` (`src/brand/`, `e2e/logo.spec.ts`).
+- UX pass (draft PR, 2026-12-14): pure helpers in `src/data/latitude.ts` (chart), `src/data/loader.ts` (progress), `src/keys.ts` (shortcuts), `src/prefs.ts` (localStorage; key `theme` must never change, new keys use `ett.`). Tests: `tests/ux.test.ts`, `tests/prefs.test.ts`.
 
 ## Known gaps
 1. Owner: connect Cloudflare Pages (HANDOVER.md).
