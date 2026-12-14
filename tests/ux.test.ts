@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { latitudeExtremes, latitudePath, latitudeSummary, maAtX, xOf, yOf } from "../src/data/latitude";
 import { progressOf, readWithProgress } from "../src/data/loader";
-import { MOMENTS, PERIODS, eraAt, momentAt, periodSpan, stepMoment, timelineBands } from "../src/data/timescale";
+import { MOMENTS, PERIODS, eraAt, momentAt, periodSpan, playStep, stepMoment, timelineBands } from "../src/data/timescale";
 import { actionFor, type KeyLike } from "../src/keys";
 
 const box = { width: 300, height: 120, oldestMa: 750 };
@@ -119,5 +119,23 @@ describe("keyboard shortcuts", () => {
     expect(actionFor(k("+"), "globe")?.kind).toBe("zoom");
     expect(actionFor(k("Enter"), "globe")).toEqual({ kind: "drop" });
     expect(actionFor(k(" "), "globe")).toEqual({ kind: "play" });
+  });
+});
+
+describe("play", () => {
+  it("moves toward today at the chosen speed", () => {
+    expect(playStep(300, 100, "normal")).toBeCloseTo(296);
+    expect(playStep(300, 100, "slow")).toBeCloseTo(299);
+    expect(playStep(300, 100, "fast")).toBeCloseTo(290);
+  });
+  it("keeps full speed on a slow device, up to half a second a frame", () => {
+    // 2.5 frames a second: each 400 ms frame still counts in full.
+    expect(playStep(300, 400, "normal")).toBeCloseTo(284);
+    // A paused tab coming back doesn't jump the whole gap.
+    expect(playStep(300, 60_000, "normal")).toBeCloseTo(280);
+  });
+  it("stops at today and ignores a clock that ran backwards", () => {
+    expect(playStep(3, 500, "fast")).toBe(0);
+    expect(playStep(300, -50, "normal")).toBe(300);
   });
 });

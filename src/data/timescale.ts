@@ -73,6 +73,19 @@ export const SPEEDS = { slow: 10, normal: 40, fast: 100 } as const;
 export type Speed = keyof typeof SPEEDS;
 export const isSpeed = (x: unknown): x is Speed => typeof x === "string" && Object.hasOwn(SPEEDS, x);
 
+/**
+ * Longest frame gap that play counts in full. A slow device (or a software-rendered test browser) draws
+ * well under 10 frames a second; capping each frame at 0.1 s made play crawl there. Past this, the time a
+ * hidden tab was paused doesn't come back as a jump.
+ */
+export const MAX_FRAME_S = 0.5;
+
+/** The time after one animation frame of play, `dtMs` after the last one, moving toward today. */
+export function playStep(ma: number, dtMs: number, speed: Speed): number {
+  const dt = Math.min(MAX_FRAME_S, Math.max(0, dtMs) / 1000);
+  return Math.max(0, ma - dt * SPEEDS[speed]);
+}
+
 /** The period containing `ma`; a boundary age belongs to the younger period (66 Ma is Paleogene). */
 export function periodAt(ma: number): Period {
   return PERIODS.find((p) => ma <= p.start) ?? PERIODS[PERIODS.length - 1];

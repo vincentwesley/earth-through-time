@@ -5,7 +5,7 @@ import { applyTheme, nextTheme, type Theme } from "./theme";
 import { PlateLookup, Rotations, decodeBoundaries, decodeGeometry, distanceKm, toLatLon, clamp, trackOf, type Manifest, type Pin } from "./data/model";
 import { PLACES, placeBySlug } from "./data/places";
 import {
-  MOMENTS, SPEEDS, describeMa, eraAt, formatLatLon, formatMa, isSpeed, latitudeBand, momentAt, periodAt, periodSpan, stepMoment, timelineBands,
+  MOMENTS, describeMa, eraAt, formatLatLon, formatMa, isSpeed, latitudeBand, momentAt, periodAt, periodSpan, playStep, stepMoment, timelineBands,
   type Speed,
 } from "./data/timescale";
 import { latitudePath, latitudeSummary, maAtX, xOf, yOf, type ChartBox } from "./data/latitude";
@@ -206,9 +206,8 @@ function setPlaying(on: boolean): void {
 }
 function step(now: number): void {
   if (!playing) return;
-  const dt = Math.min(0.1, (now - last) / 1000);
+  const next = playStep(globe?.time ?? Number(slider.value), now - last, speed);
   last = now;
-  const next = Math.max(0, (globe?.time ?? Number(slider.value)) - dt * SPEEDS[speed]);
   show(next);
   if (next <= 0) {
     setPlaying(false);
