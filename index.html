@@ -12,34 +12,61 @@
   <script src="/logo-init.js"></script>
 </head>
 <body>
+  <a class="skip" href="#h-time">Skip to the time controls</a>
   <header class="top">
     <div>
       <p class="hs-eyebrow">750 Ma → today</p>
       <h1>Earth Through Time</h1>
+      <p class="lede">Rewind the continents 750 million years and follow where a place's rocks have been.</p>
     </div>
     <button id="theme" class="hs-btn hs-btn--ghost" type="button" aria-pressed="false">Light theme</button>
   </header>
   <main>
     <section class="stage" aria-label="Globe">
-      <canvas id="globe" aria-label="3D globe of the reconstructed continents. Drag to turn, scroll or pinch to zoom."></canvas>
+      <canvas id="globe" tabindex="0" aria-describedby="globe-keys" aria-label="3D globe of the reconstructed continents. Drag to turn, scroll or pinch to zoom."></canvas>
+      <p id="globe-keys" class="sr-only">With the globe focused, arrow keys turn it, plus and minus zoom, and Enter drops a pin at the centre when the time is Today.</p>
       <span id="pin-label" class="pin-label" hidden>Singapore</span>
-      <p id="status" class="status" role="status">Loading the plate model…</p>
+      <div id="loader" class="loader">
+        <p id="status" class="status" role="status">Loading the plate model…</p>
+        <progress id="load-bar" class="load-bar" max="100" value="0" aria-label="Plate model download"></progress>
+        <p id="load-size" class="load-size" aria-hidden="true"></p>
+        <button id="retry" class="hs-btn" type="button" hidden>Try again</button>
+      </div>
+      <p id="hint" class="hint" hidden><span>Drag to turn</span><span>Scroll or pinch to zoom</span><span>Tap at Today to drop a pin</span></p>
     </section>
 
     <section class="hs-card panel" aria-labelledby="h-time">
-      <h2 id="h-time" class="sr-only">Time</h2>
+      <h2 id="h-time" class="sr-only" tabindex="-1">Time</h2>
       <div class="readout">
-        <output id="ma" class="ma" for="time">250 Ma</output>
+        <div>
+          <output id="ma" class="ma" for="time">250 Ma</output>
+          <p id="ago" class="ago">million years ago</p>
+        </div>
         <span id="period" class="period hs-chip">Triassic</span>
       </div>
-      <label class="sr-only" for="time">Millions of years ago</label>
-      <input id="time" class="time" type="range" min="0" max="750" step="1" value="250">
-      <div class="scale" aria-hidden="true"><span>750 Ma</span><span>Today</span></div>
-      <div class="actions">
-        <button id="play" class="hs-btn" type="button" aria-pressed="false">Play</button>
-        <button id="focus" class="hs-btn hs-btn--ghost" type="button">Find pin</button>
+      <p id="span" class="span"><span id="era">Mesozoic era</span> · <span id="period-span" class="mono">251.9 to 201.4 Ma</span></p>
+      <div class="scrub">
+        <label class="sr-only" for="time">Millions of years ago</label>
+        <input id="time" class="time" type="range" min="0" max="750" step="1" value="250">
+        <div id="bands" class="bands" aria-hidden="true"></div>
+        <div class="scale" aria-hidden="true"><span>750 Ma</span><span>500</span><span>250</span><span>Today</span></div>
       </div>
-      <ul id="moments" class="moments" aria-label="Jump to"></ul>
+      <div class="transport">
+        <button id="back" class="hs-btn hs-btn--ghost step" type="button" aria-label="10 million years earlier"><span aria-hidden="true">◀ 10</span></button>
+        <button id="play" class="hs-btn play" type="button" aria-pressed="false">Play</button>
+        <button id="fwd" class="hs-btn hs-btn--ghost step" type="button" aria-label="10 million years later"><span aria-hidden="true">10 ▶</span></button>
+        <div class="speed">
+          <label for="speed">Speed</label>
+          <select id="speed" class="select">
+            <option value="slow">Slow</option>
+            <option value="normal" selected>Normal</option>
+            <option value="fast">Fast</option>
+          </select>
+        </div>
+      </div>
+      <h3 class="label" id="h-moments">Jump to</h3>
+      <ul id="moments" class="moments" aria-labelledby="h-moments"></ul>
+      <p id="moment-note" class="moment-note" hidden></p>
       <div class="bounds">
         <button id="bounds" class="hs-chip" type="button" aria-pressed="false" aria-controls="bounds-key">Plate boundaries</button>
         <div id="bounds-key" hidden>
@@ -52,13 +79,24 @@
           <p class="fine">Resolved from the model's plate topologies every 5 Myr; the lines snap to the nearest step.</p>
         </div>
       </div>
+      <details class="keys">
+        <summary>Keyboard shortcuts</summary>
+        <dl>
+          <div><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div>
+          <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>10 Myr earlier or later (<kbd>Shift</kbd>: 50)</dd></div>
+          <div><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous or next jump point</dd></div>
+          <div><dt><kbd>B</kbd></dt><dd>Show or hide plate boundaries</dd></div>
+          <div><dt><kbd>F</kbd></dt><dd>Turn the globe to the pin</dd></div>
+          <div><dt>On the globe</dt><dd>Arrows turn, <kbd>+</kbd> <kbd>−</kbd> zoom, <kbd>Enter</kbd> drops a pin (at Today)</dd></div>
+        </dl>
+      </details>
     </section>
 
     <section class="hs-card sg" aria-labelledby="h-sg">
       <h2 id="h-sg">Singapore's rocks</h2>
       <div class="pick">
         <label for="place">Place</label>
-        <select id="place" class="place"></select>
+        <select id="place" class="place select"></select>
       </div>
       <p id="tap-hint" class="fine" role="status">Or tap the globe at Today to drop a pin anywhere.</p>
       <dl class="stats">
@@ -66,6 +104,25 @@
         <div><dt>Latitude band</dt><dd id="sg-band">Tropics</dd></div>
         <div><dt>From today's spot</dt><dd id="sg-dist" class="mono">0 km</dd></div>
       </dl>
+      <figure class="lat">
+        <figcaption class="label" id="h-lat">Latitude through time</figcaption>
+        <div class="lat-chart">
+          <svg id="lat-chart" viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-labelledby="h-lat lat-desc">
+            <rect class="lat-tropics" x="0" y="44.4" width="300" height="31.3"/>
+            <line class="lat-eq" x1="0" y1="60" x2="300" y2="60"/>
+            <path id="lat-pre" class="lat-line lat-line--pre"/>
+            <path id="lat-line" class="lat-line"/>
+            <line id="lat-now" class="lat-now" x1="0" y1="0" x2="0" y2="120"/>
+          </svg>
+          <span id="lat-dot" class="lat-dot" aria-hidden="true" hidden></span>
+          <span class="lat-axis lat-axis--n" aria-hidden="true">90°N</span>
+          <span class="lat-axis lat-axis--eq" aria-hidden="true">0°</span>
+          <span class="lat-axis lat-axis--s" aria-hidden="true">90°S</span>
+        </div>
+        <p id="lat-desc" class="sr-only"></p>
+        <p class="fine lat-help" aria-hidden="true">Drag across the chart to scrub time. The shaded band is the tropics; dashes mark times before the model has a block of its own here.</p>
+      </figure>
+      <button id="focus" class="hs-btn hs-btn--ghost" type="button">Show on globe</button>
       <p id="sg-desc" class="fine">The pin rides plate 64701 (East Malay Peninsula, east of the Bentong–Raub Suture) in the Merdith et al. (2021) model. The dashed line is its whole 750 Myr track.</p>
       <p id="sg-note" class="fine note" hidden>Before 410 Ma the model has no separate block here yet: it carries this crust fixed to Australia (plate 801).</p>
     </section>
@@ -76,6 +133,7 @@
       <p>Darker green is continental crust; lighter green is the shape of today's land carried back in time. Old positions are uncertain, especially before about 400 Ma, and the frame is palaeomagnetic, so longitudes are less certain than latitudes. The lavender lines mark the equator, tropics and polar circles.</p>
       <p class="fine">Not affiliated with or endorsed by EarthByte, the University of Sydney or GPlates. Data CC BY 4.0, see Credits in the <a href="https://github.com/vincentwesley/earth-through-time#credits-and-citations">README</a>.</p>
     </section>
+    <p id="announce" class="sr-only" aria-live="polite"></p>
   </main>
   <footer>
 <section class="section span-12 creator" aria-labelledby="h-creator">

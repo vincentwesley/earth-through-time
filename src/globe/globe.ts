@@ -317,13 +317,45 @@ export class Globe {
       if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return;
       down = null;
       const r = canvas.getBoundingClientRect();
-      ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera);
-      const hit = ray.intersectObject(this.ocean)[0];
-      if (!hit) return;
-      const w = hit.point; // three.js y-up back to Earth-centred z-up (inverse of toWorld)
-      const [lat, lon] = toLatLon([w.x, -w.z, w.y]);
-      this.onTapCb?.(lat, lon);
+      const hit = this.latLonAt(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1, ray);
+      if (hit) this.onTapCb?.(...hit);
     });
+  }
+
+  /** Earth-centred lat/lon under a point in normalised device coordinates, or null off the globe. */
+  private latLonAt(x: number, y: number, ray = new THREE.Raycaster()): [number, number] | null {
+    ray.setFromCamera(new THREE.Vector2(x, y), this.camera);
+    const hit = ray.intersectObject(this.ocean)[0];
+    if (!hit) return null;
+    const w = hit.point; // three.js y-up back to Earth-centred z-up (inverse of toWorld)
+    return toLatLon([w.x, -w.z, w.y]);
+  }
+
+  /** Lat/lon at the centre of the view (where a keyboard "drop pin" lands). */
+  centreLatLon(): [number, number] | null {
+    return this.latLonAt(0, 0);
+  }
+
+  /** Turn the camera around the globe by radians: dx east-west, dy north-south (keyboard control). */
+  turn(dx: number, dy: number): void {
+    this.flight = null;
+    const s = new THREE.Spherical().setFromVector3(this.camera.position);
+    s.theta += dx;
+    s.phi = Math.min(Math.PI - 0.1, Math.max(0.1, s.phi - dy));
+    this.camera.position.setFromSpherical(s);
+    this.controls.update();
+  }
+
+  /** Move the camera closer (factor < 1) or further away, within the zoom limits. */
+  zoomBy(factor: number): void {
+    const d = this.camera.position.length() * factor;
+    this.camera.position.setLength(Math.min(this.controls.maxDistance, Math.max(this.controls.minDistance, d)));
+    this.controls.update();
+  }
+
+  /** Called once each time the person starts dragging, scrolling or pinching the globe. */
+  onInteract(cb: () => void): void {
+    this.controls.addEventListener("start", cb);
   }
 
   setTime(ma: number): void {
