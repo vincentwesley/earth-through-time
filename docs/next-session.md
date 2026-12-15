@@ -2,6 +2,13 @@
 
 # Earth Through Time: next session
 
+## Status
+- Status: In review
+- Updated: 2026-12-13
+- This session: quality review (keep). typecheck, lint, 23 unit tests and build pass on main; e2e not run (no browser in the cloud). Docs brought up to date.
+- Next step: Vin connects Cloudflare Pages, then a session records the demo GIF from the live site.
+- Waiting on Vin: Cloudflare Pages (HANDOVER.md step 1); merge or close Dependabot PR #10 (checks pass locally); decide whether `dependabot.yml` stays (CLAUDE.md says no Dependabot).
+
 ## Before anything
 1. Read this file, `docs/HANDOVER.md` (owner steps, Actions status) and `docs/PLAN.md`.
 2. `npm ci --ignore-scripts`, then the checks below.
@@ -16,13 +23,13 @@
 - Milestone 2 (plate boundaries: `boundaries.bin`, toggle + legend, `?b=1`) merged to `main` (#6).
 - Milestone 3 (pins anywhere: place picker, tap-to-drop at Today, `lookup.bin`) merged to `main` (#7).
 
-- Branch `vin-atelier-brand` (unpushed): draggable Vin's Atelier logo + studio credits in the credits sign-off (`src/brand/`, `e2e/logo.spec.ts`).
+- Vin's Atelier logo + studio credits are on `main` (`src/brand/`, `e2e/logo.spec.ts`).
 
 ## Known gaps
 1. Owner: connect Cloudflare Pages (HANDOVER.md).
-2. Next milestone: palaeolatitude chart for the pin (PLAN.md #4).
+2. Done when still needs the live URL and a demo GIF (README has screenshots). No new milestones: the project stops at Done when.
 - Rule conflict for the owner: CLAUDE.md says zero Actions / no Dependabot, but main has `dependabot.yml` and an inlined CI that runs. Not touched; owner to decide.
-- CI: .github/workflows/ci.yml is now inlined (house reusable workflow is private); no dependabot.yml exists, stale PRs #1-3 target nonexistent dirs (2026-11-17).
+- CI: `.github/workflows/ci.yml` is inlined and passes (last runs 2026-12-11). `dependabot.yml` exists and opened PR #10.
 - 2026-11-17 hygiene sweep: qa-output/ gitignored, dependabot added.
 - 2026-11-17: logo spec waits for the --logo-x transition before measuring (15s polls).
 - 2026-11-18: re-copied kit tokens.css per UPGRADING.md (credits.css still older kit; needs markup change). e2e needs --timeout=150000 under load: software-GL axe/logo specs exceed 30s. 2026-11-18: credits.css re-copied + inline firefly styles removed (UPGRADING step 6).
