@@ -43,6 +43,8 @@ main {
   padding: 1rem; text-align: center;
 }
 .loader[hidden] { display: none; }
+/* .hs-btn sets display, which would beat the hidden attribute and show Try again while loading */
+.loader [hidden] { display: none; }
 .loader::before {
   content: ""; position: absolute; inset: 14%; z-index: -1; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 16%, var(--bg-elev)), var(--bg-elev) 70%);
