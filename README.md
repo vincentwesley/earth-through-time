@@ -4,6 +4,8 @@ A 3D globe that rewinds the continents **750 million years**. Watch Rodinia brea
 
 The motion is a **real plate-tectonic reconstruction**, not an artist's animation. Every piece of continental crust is moved by its plate's rotation from the published Merdith et al. (2021) full-plate model by the EarthByte Group, computed with pyGPlates.
 
+![Earth Through Time: playing 750 Ma to today with the Singapore pin, Pangaea with plate boundaries, and Singapore's latitude chart](docs/demo.gif)
+
 ![The globe at 250 Ma, showing Pangaea](docs/screenshots/pangaea-250ma.png)
 
 | Light theme, 200 Ma | Phone, 750 Ma |

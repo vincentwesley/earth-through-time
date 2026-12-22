@@ -9,6 +9,7 @@ test("loads the plate model and scrubs time", async ({ page }) => {
   await expect(page.locator("body")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
   await expect(page.locator("#ma")).toHaveText("250 Ma");
   await expect(page.locator("#period")).toHaveText("Triassic");
+  await expect(page.locator("#retry")).toHaveCSS("display", "none"); // only shown when loading fails
   await expect(page.locator("#sg-pos")).toHaveText("42.1°S 98.1°E");
 
   await page.getByRole("button", { name: "Today" }).click();
