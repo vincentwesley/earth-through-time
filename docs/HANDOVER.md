@@ -25,6 +25,9 @@ Milestone 1 (MVP) is built and verified locally: typecheck, lint, 11 unit tests,
 - Boundary segments are now sorted in the pipeline: pyGPlates returned them in a different order between runs, and output is byte-identical again.
 - Verified: typecheck, lint, 23 unit tests, 46 e2e tests, build, and the production-CSP check.
 
+## UX pass (2026-12-14, draft PR)
+Branch `claude/project-thread-clp19n` (stacked on the docs PR #11). Loading shows a size-based progress bar and a Retry button when the download fails. The time panel has a geologic timeline strip under the slider, the era and the period's span, ±10 Myr steps, a remembered speed (slow, normal, fast), and a note on the active jump point. The pin card has a latitude-through-time chart (PLAN #4; drag to scrub), and "Find pin" became "Show on globe" inside it. Keyboard shortcuts are listed under the jump points; the globe takes focus and turns or zooms with keys, and Enter drops a pin at the centre. A live region reads out the time and place. Storage: the `theme` key is unchanged; new keys `ett.speed` and `ett.hint`. Unit tests cover all of it; the three new e2e tests and a visual check still need a browser.
+
 ## Known issues
 - In the dark theme, today's terrane outlines (from the model's coastline polygons) draw internal block boundaries too. That's real model detail, but it's busy at today's scale. Could fade outlines by zoom.
 - Fixed-step slerp between 1 Myr samples (error well under the model's own uncertainty).

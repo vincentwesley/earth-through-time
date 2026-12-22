@@ -4,17 +4,17 @@
 
 ## Status
 - Status: In review
-- Updated: 2026-12-13
-- This session: quality review (keep). typecheck, lint, 23 unit tests and build pass on main; e2e not run (no browser in the cloud). Docs brought up to date.
-- Next step: Vin connects Cloudflare Pages, then a session records the demo GIF from the live site.
-- Waiting on Vin: Cloudflare Pages (HANDOVER.md step 1); merge or close Dependabot PR #10 (checks pass locally); decide whether `dependabot.yml` stays (CLAUDE.md says no Dependabot).
+- Updated: 2026-12-16
+- This session: demo GIF (`docs/demo.gif`, top of the README) and all 5 README screenshots retaken on the UX pass; first browser run of the UX pass (52 of 52 e2e pass, desktop + 375px, axe clean); fixed the "Try again" button showing while the globe loads (`.hs-btn` display beat `hidden`), with an e2e check. Draft PR into #12's branch.
+- Next step: nothing in code. Done when needs only the live URL (Cloudflare Pages).
+- Waiting on Vin: merge #11, then #12 with this PR merged into it first (order in the PR), then Cloudflare Pages (HANDOVER.md step 1); merge or close Dependabot PR #10; decide whether `dependabot.yml` stays (CLAUDE.md says no Dependabot).
 
 ## Before anything
 1. Read this file, `docs/HANDOVER.md` (owner steps, Actions status) and `docs/PLAN.md`.
 2. `npm ci --ignore-scripts`, then the checks below.
 
 ## How to work here
-- Checks: `npm run typecheck && npm run lint && npm test && npm run build && PW_CHROMIUM=/opt/pw-browsers/chromium npm run test:e2e`
+- Checks: `npm run typecheck && npm run lint && npm test && npm run build && PW_CHROMIUM=/opt/pw-browsers/chromium npm run test:e2e` (add `--timeout=150000` under load). If no Chromium is preinstalled, `npm i @sparticuz/chromium playwright-core --ignore-scripts` in a folder outside the repo gives one (`executablePath()` unpacks it to /tmp/chromium).
 - Data: `pipeline/README.md`. Never hand-edit `public/frames/`.
 - One branch and one PR per milestone; self-merge via `gh api` (see CLAUDE.md).
 
@@ -24,6 +24,7 @@
 - Milestone 3 (pins anywhere: place picker, tap-to-drop at Today, `lookup.bin`) merged to `main` (#7).
 
 - Vin's Atelier logo + studio credits are on `main` (`src/brand/`, `e2e/logo.spec.ts`).
+- UX pass (draft PR, 2026-12-14): pure helpers in `src/data/latitude.ts` (chart), `src/data/loader.ts` (progress), `src/keys.ts` (shortcuts), `src/prefs.ts` (localStorage; key `theme` must never change, new keys use `ett.`). Tests: `tests/ux.test.ts`, `tests/prefs.test.ts`.
 
 ## Known gaps
 1. Owner: connect Cloudflare Pages (HANDOVER.md).
