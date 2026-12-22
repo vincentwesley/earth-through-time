@@ -12,7 +12,7 @@ import { latitudePath, latitudeSummary, maAtX, xOf, yOf, type ChartBox } from ".
 import { progressOf, readWithProgress } from "./data/loader";
 import { actionFor, whereOf, type Action } from "./keys";
 import { browserStorage, readHintSeen, readSpeed, readTheme, writeHintSeen, writeSpeed, writeTheme } from "./prefs";
-import { MAX_MA, readBoundaries, readMa, readPin, readPlace, writeBoundaries, writeMa, writePin, writePlace } from "./url";
+import { MAX_MA, flushUrl, readBoundaries, readMa, readPin, readPlace, writeBoundaries, writeMa, writePin, writePlace } from "./url";
 
 const storage = browserStorage();
 
@@ -363,6 +363,8 @@ document.addEventListener("keydown", (e) => {
   e.preventDefault();
   run(a);
 });
+
+addEventListener("pagehide", flushUrl);
 
 // ---- first-run hint ----
 function dismissHint(): void {

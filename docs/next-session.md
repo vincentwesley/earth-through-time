@@ -5,7 +5,8 @@
 ## Status
 - Status: In review
 - Updated: 2026-12-22
-- This session: `.devpulse.json` gives the DevPulse hub a cover picture (an existing README screenshot). Earlier today every open PR was merged into `main`, so the code is complete.
+- This session (22 Dec night, builder, Builder Inbox Order 127, bug hunt): the address bar stopped following the slider on a fast drag in Safari (it throws after 100 history.replaceState calls in 30 s; every input event wrote one). URL updates are now coalesced (first at once, then at most every 350 ms, last always lands, flushed on pagehide): `urlWriter` in `src/url.ts`, `tests/url.test.ts`, a new e2e. Pipeline read: no findings. Demo GIF was already in main.
+- Earlier: `.devpulse.json` gives the DevPulse hub a cover picture (an existing README screenshot). Earlier today every open PR was merged into `main`, so the code is complete.
 - Next step: nothing in code. Done when needs only the live URL (Cloudflare Pages).
 - Waiting on Vin: Cloudflare Pages (HANDOVER.md, Cloudflare Pages step); decide whether `dependabot.yml` stays (CLAUDE.md says no Dependabot).
 
