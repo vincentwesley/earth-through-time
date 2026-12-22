@@ -4,10 +4,10 @@
 
 ## Status
 - Status: In review
-- Updated: 2026-12-16
-- This session: demo GIF (`docs/demo.gif`, top of the README) and all 5 README screenshots retaken on the UX pass; first browser run of the UX pass (52 of 52 e2e pass, desktop + 375px, axe clean); fixed the "Try again" button showing while the globe loads (`.hs-btn` display beat `hidden`), with an e2e check. Draft PR into #12's branch.
+- Updated: 2026-12-22
+- This session: `.devpulse.json` gives the DevPulse hub a cover picture (an existing README screenshot). Earlier today every open PR was merged into `main`, so the code is complete.
 - Next step: nothing in code. Done when needs only the live URL (Cloudflare Pages).
-- Waiting on Vin: merge #11, then #12 with this PR merged into it first (order in the PR), then Cloudflare Pages (HANDOVER.md step 1); merge or close Dependabot PR #10; decide whether `dependabot.yml` stays (CLAUDE.md says no Dependabot).
+- Waiting on Vin: Cloudflare Pages (HANDOVER.md, Cloudflare Pages step); decide whether `dependabot.yml` stays (CLAUDE.md says no Dependabot).
 
 ## Before anything
 1. Read this file, `docs/HANDOVER.md` (owner steps, Actions status) and `docs/PLAN.md`.
