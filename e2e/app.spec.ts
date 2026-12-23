@@ -186,3 +186,10 @@ test("dragging the slider keeps the address in step without flooding history (Sa
   const writes = await page.evaluate(() => (window as unknown as { __writes: number }).__writes);
   expect(writes).toBeLessThan(10); // was one per input event (Safari throws after 100 in 30 s)
 });
+
+test("an unknown ?place= or an unreadable ?pin= falls back to Singapore and leaves the address", async ({ page }) => {
+  await page.goto("/?ma=100&place=atlantis&pin=abc");
+  await expect(page.locator("body")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
+  await expect(page.locator("#place")).toHaveValue("singapore");
+  await expect.poll(() => new URL(page.url()).search).toBe("?ma=100");
+});

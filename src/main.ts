@@ -179,7 +179,7 @@ latChart.addEventListener("pointerdown", (e) => {
   chartScrub(e);
 });
 latChart.addEventListener("pointermove", (e) => chartDrag && chartScrub(e));
-for (const t of ["pointerup", "pointercancel"]) latChart.addEventListener(t, () => (chartDrag = false));
+for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) latChart.addEventListener(t, () => (chartDrag = false));
 
 // ---- playback ----
 let speed: Speed = readSpeed(storage);
@@ -423,6 +423,10 @@ async function load(): Promise<void> {
   const placePin = place && place.slug !== "singapore" && pinFor(place.name, place.lat, place.lon);
   if (urlPin) first = [urlPin, null];
   else if (placePin && place) first = [placePin, place.slug];
+  // A ?pin= off the model's plates or an unknown ?place= falls back to another place: say so in the address too, so
+  // the link shared next opens what the page shows.
+  const slug = first[1];
+  if (slug && (new URLSearchParams(location.search).has("pin") || readPlace(location.search) !== (slug === "singapore" ? null : slug))) writePlace(slug);
   palettes = mod.PALETTES;
   const canvas = $<HTMLCanvasElement>("#globe");
   const g3 = new mod.Globe({

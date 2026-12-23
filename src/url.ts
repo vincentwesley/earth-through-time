@@ -96,7 +96,9 @@ export function readPlace(search: string): string | null {
 export function readPin(search: string): { lat: number; lon: number } | null {
   const raw = new URLSearchParams(search).get("pin");
   if (!raw) return null;
-  const [lat, lon] = raw.split(",").map((x) => (x.trim() === "" ? NaN : Number(x)));
+  const parts = raw.split(",");
+  if (parts.length !== 2) return null;
+  const [lat, lon] = parts.map((x) => (x.trim() === "" ? NaN : Number(x)));
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
   return { lat, lon };
 }
