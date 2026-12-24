@@ -52,6 +52,7 @@ describe("pin URL state", () => {
     expect(readPin("?pin=95,0")).toBeNull();
     expect(readPin("?pin=abc")).toBeNull();
     expect(readPin("?pin=1,")).toBeNull();
+    expect(readPin("?pin=1,2,3")).toBeNull();
     expect(readPlace("?place=tokyo")).toBe("tokyo");
     expect(placeBySlug("tokyo")?.name).toBe("Tokyo");
     expect(placeBySlug("atlantis")).toBeUndefined();
