@@ -187,3 +187,9 @@ kbd {
 .lat-axis--s { top: calc(100% - 0.4rem); }
 .lat-help { margin: 0; font-size: 0.8rem; }
 .sg > .hs-btn { margin-bottom: 0.25rem; }
+
+/* Windows contrast themes replace every background and drop shadows: what is chosen or drawn as a small shape is redrawn with the theme's own colours. */
+@media (forced-colors: active) {
+  .hs-chip[aria-pressed="true"], body[data-playing] .play { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }
+  .bands span, .lat-dot { forced-color-adjust: none; }
+}

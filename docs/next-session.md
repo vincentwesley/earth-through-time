@@ -4,7 +4,8 @@
 
 ## Status
 - Status: In review
-- Updated: 2026-12-25
+- Updated: 2026-12-27
+- 27 Dec (builder, Inbox 399): with a Windows contrast theme on, the chosen moment, the plate-boundaries switch and the chosen logo size looked like the rest, and the coloured geologic timeline was gone; redrawn with the theme's own colours at the end of src/style.css and src/brand/logo.css (test in e2e/logo.spec.ts). Anything new that is only a background or a shadow needs a line there.
 - This session (23 Dec, builder, second bug-hunt pass on the same draft #17): a link with an unknown `?place=` or an unreadable or off-plate `?pin=` opened Singapore but kept the bad value in the address, so the next shared link carried it; the address now says what the page shows. `?pin=1,2,3` is no longer read as 1,2. The latitude chart also stops scrubbing if the browser takes its pointer away (lostpointercapture). 46 unit, 56 e2e. Also (25 Dec): the README opens with where to run it, the stage and a picture. The site's headers ask browsers to always use HTTPS.
 - 22 Dec night (builder, Builder Inbox Order 127): the address bar stopped following the slider on a fast drag in Safari (it throws after 100 history.replaceState calls in 30 s; every input event wrote one). URL updates are now coalesced (first at once, then at most every 350 ms, last always lands, flushed on pagehide): `urlWriter` in `src/url.ts`, `tests/url.test.ts`, a new e2e. Pipeline read: no findings. Demo GIF was already in main.
 - Earlier: `.devpulse.json` gives the DevPulse hub a cover picture (an existing README screenshot). Earlier today every open PR was merged into `main`, so the code is complete.
