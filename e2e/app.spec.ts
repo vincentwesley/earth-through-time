@@ -16,7 +16,7 @@ test("loads the plate model and scrubs time", async ({ page }) => {
   await expect(page.locator("#ma")).toHaveText("Today");
   await expect(page.locator("#sg-pos")).toHaveText("1.3°N 103.8°E");
   await expect(page.locator("#sg-dist")).toHaveText("0 km");
-  expect(page.url()).toContain("ma=0");
+  await expect.poll(() => page.url()).toContain("ma=0");
 
   await page.locator("#time").fill("750");
   await expect(page.locator("#ma")).toHaveText("750 Ma");
@@ -59,11 +59,11 @@ test("plate boundaries toggle and legend", async ({ page }) => {
   await btn.click();
   await expect(btn).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("Subduction zone")).toBeVisible();
-  expect(page.url()).toContain("b=1");
+  await expect.poll(() => page.url()).toContain("b=1");
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations).toEqual([]);
   await btn.click();
-  expect(page.url()).not.toContain("b=1");
+  await expect.poll(() => page.url()).not.toContain("b=1");
 });
 
 test("?b=1 opens with boundaries in the light theme, axe clean", async ({ page }) => {
@@ -81,7 +81,7 @@ test("pick a place and follow its rocks", async ({ page }) => {
   await page.getByLabel("Place").selectOption("tokyo");
   await expect(page.getByRole("heading", { name: "Tokyo's rocks" })).toBeVisible();
   await expect(page.locator("#sg-pos")).toHaveText("35.7°N 139.7°E");
-  expect(page.url()).toContain("place=tokyo");
+  await expect.poll(() => page.url()).toContain("place=tokyo");
   await page.locator("#time").fill("200");
   await expect(page.locator("#sg-dist")).not.toHaveText("0 km");
 });
@@ -92,7 +92,7 @@ test("tap the globe at Today to drop a pin; other times show a hint", async ({ p
   const box = (await page.locator("#globe").boundingBox())!;
   await page.mouse.click(box.x + box.width / 2 + 20, box.y + box.height / 2 + 20);
   await expect(page.getByRole("heading", { name: "Your pin's rocks" })).toBeVisible();
-  expect(page.url()).toContain("pin=");
+  await expect.poll(() => page.url()).toContain("pin=");
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations).toEqual([]);
 
@@ -129,7 +129,7 @@ test("keyboard steps time and jump points show which one is active", async ({ pa
   await expect(page.locator("#ma")).toHaveText("130 Ma");
   await page.getByRole("button", { name: "10 million years earlier" }).click();
   await expect(page.locator("#ma")).toHaveText("140 Ma");
-  expect(page.url()).toContain("ma=140");
+  await expect.poll(() => page.url()).toContain("ma=140");
 });
 
 test("latitude chart follows the pin and scrubs time", async ({ page }) => {
@@ -161,4 +161,35 @@ test("speed and theme are remembered; the first-run hint goes after a drag", asy
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator("#hint")).toBeHidden();
   expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("light");
+});
+
+test("dragging the slider keeps the address in step without flooding history (Safari caps replaceState)", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __writes: number };
+    w.__writes = 0;
+    const orig = history.replaceState.bind(history);
+    history.replaceState = (...a: Parameters<History["replaceState"]>) => { w.__writes++; return orig(...a); };
+  });
+  await page.goto("/?ma=250");
+  await expect(page.locator("body")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
+  // a quick drag: 300 input events in one go, from 750 Ma to today
+  await page.evaluate(() => {
+    const slider = document.querySelector<HTMLInputElement>("#time")!;
+    for (let i = 0; i <= 300; i++) {
+      slider.value = String(Math.round(750 - 2.5 * i));
+      slider.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    slider.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await expect(page.locator("#ma")).toHaveText("Today");
+  await expect.poll(() => page.url()).toContain("ma=0");
+  const writes = await page.evaluate(() => (window as unknown as { __writes: number }).__writes);
+  expect(writes).toBeLessThan(10); // was one per input event (Safari throws after 100 in 30 s)
+});
+
+test("an unknown ?place= or an unreadable ?pin= falls back to Singapore and leaves the address", async ({ page }) => {
+  await page.goto("/?ma=100&place=atlantis&pin=abc");
+  await expect(page.locator("body")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
+  await expect(page.locator("#place")).toHaveValue("singapore");
+  await expect.poll(() => new URL(page.url()).search).toBe("?ma=100");
 });

@@ -2,6 +2,8 @@
 
 A 3D globe that rewinds the continents **750 million years**. Watch Rodinia break up, Gondwana and then Pangaea assemble, and Pangaea split into today's continents. Scrub to any moment and follow a pin on **Singapore** to see where its rocks sat on the planet at that time.
 
+**Live:** not yet; run it with `npm ci --ignore-scripts && npm run dev` · **Stage:** finished; only real bugs get fixed
+
 The motion is a **real plate-tectonic reconstruction**, not an artist's animation. Every piece of continental crust is moved by its plate's rotation from the published Merdith et al. (2021) full-plate model by the EarthByte Group, computed with pyGPlates.
 
 ![Earth Through Time: playing 750 Ma to today with the Singapore pin, Pangaea with plate boundaries, and Singapore's latitude chart](docs/demo.gif)

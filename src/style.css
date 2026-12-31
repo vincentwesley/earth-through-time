@@ -20,7 +20,7 @@ a { color: var(--accent); }
 main {
   max-width: 72rem; margin: 0 auto; padding: 0 1rem 1rem;
   display: grid; gap: 1.25rem;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 @media (min-width: 900px) {
   main { grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: auto auto 1fr; }
@@ -86,7 +86,7 @@ main {
   color: #11150e; background: #e9a07f;
 }
 
-.panel { display: grid; gap: 0.75rem; align-content: start; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-content: start; }
 .readout { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
 .ma { display: block; font: 700 clamp(2.2rem, 7vw, 2.9rem)/1 var(--font-mono); color: var(--fg); font-variant-numeric: tabular-nums; }
 .ago { margin: 0.25rem 0 0; color: var(--fg-muted); font-size: 0.85rem; }
@@ -95,12 +95,12 @@ main {
 .span { margin: -0.25rem 0 0; color: var(--fg-muted); font-size: 0.85rem; }
 .span .mono { font-size: 0.8rem; }
 
-.scrub { display: grid; }
-.time { width: 100%; direction: rtl; accent-color: var(--accent); height: 44px; margin: 0; cursor: pointer; }
+.scrub { display: grid; grid-template-columns: minmax(0, 1fr); }
+.time { width: 100%; min-width: 0; direction: rtl; accent-color: var(--accent); height: 44px; margin: 0; cursor: pointer; }
 /* the geologic timeline: one band per period, in the ICS chart colours, lined up with the slider */
 .bands { display: flex; height: 8px; margin: -0.6rem 9px 0; box-shadow: 0 0 0 1px var(--border-soft); }
 .bands span { min-width: 1px; }
-.scale { display: flex; justify-content: space-between; margin: 0.35rem 0 0; color: var(--fg-muted); font: 400 0.7rem var(--font-label); letter-spacing: 0.06em; }
+.scale { display: flex; flex-wrap: wrap; gap: 0 0.5rem; justify-content: space-between; margin: 0.35rem 0 0; color: var(--fg-muted); font: 400 0.7rem var(--font-label); letter-spacing: 0.06em; }
 
 .transport { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .transport .play { min-width: 6.5rem; justify-content: center; }
@@ -187,3 +187,16 @@ kbd {
 .lat-axis--s { top: calc(100% - 0.4rem); }
 .lat-help { margin: 0; font-size: 0.8rem; }
 .sg > .hs-btn { margin-bottom: 0.25rem; }
+
+/* Windows contrast themes replace every background and drop shadows: what is chosen or drawn as a small shape is redrawn with the theme's own colours. */
+@media (forced-colors: active) {
+  .hs-chip[aria-pressed="true"], body[data-playing] .play { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }
+  .bands span, .lat-dot { forced-color-adjust: none; }
+}
+
+/* Very large text (a phone's text setting turned up: from about 120% on a 360px screen): long words break and the logo
+   picker wraps instead of running off the side. At normal sizes none of this applies. */
+@media (max-width: 18.99rem) {
+  :where(h1, h2, h3, p, li, label, button, dd, dt, .mono) { overflow-wrap: anywhere; }
+  .studio-signoff .logo-pick { flex-wrap: wrap; border-radius: 1.5rem; }
+}
